@@ -1,0 +1,93 @@
+[
+    {
+        "id": 1,
+        "username": "admin",
+        "role": "admin",
+        "password": "admin123",
+        "avatar": "default-avatar.png",
+        "dept": "GT Barcode & Ops",
+        "nik": "GT-ADM-001",
+        "name": "Administrator Plant A",
+        "createdAt": "2026-10-20T14:00:00.0000000+07:00",
+        "status": "active",
+        "email": "admin.planta@gt-tires.com"
+    },
+    {
+        "id": 2,
+        "username": "operator",
+        "role": "user",
+        "password": "operator123",
+        "avatar": "default-avatar.png",
+        "dept": "Divisi Operasional",
+        "nik": "GT-OPR-002",
+        "name": "Operator Plant A",
+        "createdAt": "2026-10-20T14:30:00.0000000+07:00",
+        "status": "active",
+        "email": "operator.planta@gt-tires.com"
+    },
+    {
+        "id": 3,
+        "username": "karyawan",
+        "role": "user",
+        "password": "karyawan123",
+        "avatar": "default-avatar.png",
+        "dept": "Divisi Operasional Plant A",
+        "nik": "GT-KRY-003",
+        "name": "Karyawan Plant A",
+        "createdAt": "2026-10-20T14:40:00.0000000+07:00",
+        "status": "active",
+        "email": "karyawan.planta@gt-tires.com"
+    },
+    {
+        "id": 4,
+        "username": "topan wijaksono",
+        "role": "admin",
+        "password": "topan123",
+        "avatar": "default-avatar.png",
+        "dept": "Departemen Barcode",
+        "nik": "M",
+        "name": "Topan Wijaksono",
+        "createdAt": "2026-10-20T15:04:43.8771573+07:00",
+        "status": "active",
+        "email": "topan.wijaksono@gt-tires.com"
+    },
+    {
+        "id": 5,
+        "username": "topan123",
+        "role": "admin",
+        "password": "admin123",
+        "avatar": "default-avatar.png",
+        "dept": "Departemen Barcode",
+        "nik": "M26-0741",
+        "name": "Topan Wijaksono",
+        "createdAt": "2026-10-20T15:03:25.0000000+07:00",
+        "status": "active",
+        "email": "topan123@gt-tires.com"
+    },
+    {
+        "id": 6,
+        "username": "saya",
+        "role": "admin",
+        "password": "21092005",
+        "avatar": "default-avatar.png",
+        "dept": "Departemen Barcode",
+        "nik": "M26-0741",
+        "name": "Topan Wijaksono",
+        "createdAt": "2026-10-20T15:00:19.0000000+07:00",
+        "status": "active",
+        "email": "saya@gt-tires.com"
+    },
+    {
+        "id": 7,
+        "username": "user",
+        "role": "user",
+        "password": "user123",
+        "avatar": "default-avatar.png",
+        "dept": "Divisi Operasional Plant A",
+        "nik": "GT-USR-004",
+        "name": "User Plant A",
+        "createdAt": "2026-11-19T10:00:00.0000000+07:00",
+        "status": "active",
+        "email": "user.planta@gt-tires.com"
+    }
+]

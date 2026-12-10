@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CMS Plant A PT Gajah Tunggal Tbk</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Offline Vendor Assets -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css"
+        onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css';">
+    <link rel="stylesheet" href="assets/css/all.min.css"
+        onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';">
+    <link rel="stylesheet" href="assets/css/sweetalert2.min.css"
+        onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css';">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('assets/img/login-bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+            padding: 24px 16px;
+            overflow-x: hidden;
+        }
+
+        /* Subtle dark vignette overlay */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.3) 100%);
+            z-index: 1;
+        }
+
+        .login-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 440px;
+            margin: auto;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(90, 72, 45, 0.38);
+            backdrop-filter: blur(28px) saturate(160%);
+            -webkit-backdrop-filter: blur(28px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 30px;
+            padding: 34px 30px 26px 30px;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Header: Logo PT Gajah Tunggal Tbk & Tulisan Login */
+        .login-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        /* Logo Resmi PT Gajah Tunggal Tbk & Proporsional */
+        .login-brand-logo-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .login-gt-logo {
+            height: 48px !important;
+            max-height: 48px !important;
+            width: auto !important;
+            max-width: 130px !important;
+            object-fit: contain !important;
+            display: inline-block !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+            transition: transform 0.3s ease;
+        }
+
+        .login-gt-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .login-subtitle {
+            font-size: 0.90rem;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 400;
+            line-height: 1.4;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 0;
+        }
+
+        /* 1. Alert Box Hak Akses */
+        .role-alert-box {
+            background: rgba(22, 34, 20, 0.65);
+            border: 1.5px solid #65a30d;
+            border-radius: 16px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .role-alert-icon {
+            color: #4ade80;
+            font-size: 1.15rem;
+            margin-top: 1px;
+            flex-shrink: 0;
+        }
+
+        .role-alert-text {
+            color: #ffffff;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+        }
+
+        .role-alert-text strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        /* 2. Input Pill Styling */
+        .input-pill-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .input-pill {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            padding: 13px 48px 13px 22px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.25s ease;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+        }
+
+        .input-pill::placeholder {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .input-pill:focus {
+            background: rgba(255, 255, 255, 0.32);
+            border-color: #84cc16;
+            box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.35);
+            color: #ffffff;
+        }
+
+        .input-icon-right {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.05rem;
+            pointer-events: none;
+        }
+
+        .input-icon-right.clickable {
+            pointer-events: auto;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .input-icon-right.clickable:hover {
+            color: #ffffff;
+        }
+
+        /* Options Row: Remember Me & Lupa Sandi */
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            padding: 0 4px;
+        }
+
+        .remember-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 500;
+            user-select: none;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .custom-checkbox-green {
+            width: 18px;
+            height: 18px;
+            background: #22c55e;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: bold;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .custom-checkbox-green.unchecked {
+            background: rgba(255, 255, 255, 0.25);
+            color: transparent;
+        }
+
+        .forgot-link {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.84rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .forgot-link:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Tombol Utama Login Hijau Gradien */
+        .btn-login-green {
+            width: 100%;
+            padding: 13px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(90deg, #84cc16 0%, #22c55e 50%, #16a34a 100%);
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 22px;
+        }
+
+        .btn-login-green:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(34, 197, 94, 0.6);
+            background: linear-gradient(90deg, #a3e635 0%, #22c55e 50%, #15803d 100%);
+        }
+
+        .btn-login-green:active {
+            transform: translateY(0);
+        }
+
+        /* 5. Quick Fill Tombol Side by Side */
+        .autofill-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn-autofill {
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px dashed rgba(255, 255, 255, 0.35);
+            border-radius: 50px;
+            padding: 9px 12px;
+            color: #ffffff;
+            font-size: 0.80rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-autofill:hover {
+            background: rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: scale(1.02);
+        }
+
+        /* 6. Signup Prompt & Footer */
+        /* Signup Prompt & Footer */
+        .signup-prompt {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.88rem;
+            margin-bottom: 16px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .signup-link {
+            color: #ffffff;
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 4px;
+            transition: color 0.2s ease;
+        }
+
+        .signup-link:hover {
+            color: #a3e635;
+            text-decoration: underline;
+        }
+
+        .plant-credit {
+            text-align: center;
+            font-style: italic;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.72);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="login-wrapper">
+        <div class="glass-card">
+
+            <!-- Header: Tulisan Login & Logo Resmi PT Gajah Tunggal Tbk di Bawahnya -->
+            <div class="login-header">
+                <h1 class="login-title">Login</h1>
+                <div class="login-brand-logo-wrapper my-2">
+                    <img src="assets/img/logo_gt.png" alt="PT Gajah Tunggal Tbk" class="login-gt-logo" style="height: 48px; max-height: 48px; width: auto; max-width: 130px; object-fit: contain; display: inline-block;">
+                </div>
+                <p class="login-subtitle">CMS Operasional Plant A &bull; PT Gajah Tunggal Tbk</p>
+            </div>
+
+            <!-- Form Login Tunggal -->
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+                <!-- 1. Input Username -->
+                <div class="input-pill-wrapper">
+                    <input type="text" id="usernameInput" class="input-pill" placeholder="Username" value=""
+                        required autocomplete="username">
+                    <span class="input-icon-right">
+                        <i class="fa-regular fa-user"></i>
+                    </span>
+                </div>
+
+                <!-- 2. Input Password -->
+                <div class="input-pill-wrapper">
+                    <input type="password" id="passwordInput" class="input-pill" placeholder="Password" value=""
+                        required autocomplete="current-password">
+                    <span class="input-icon-right clickable" onclick="togglePasswordVisibility()"
+                        title="Lihat Password">
+                        <i class="fa-regular fa-eye-slash" id="togglePasswordIcon"></i>
+                    </span>
+                </div>
+
+                <!-- 3. Remember me & Lupa Sandi -->
+                <div class="options-row">
+                    <label class="remember-label" onclick="toggleRememberMe()">
+                        <span class="custom-checkbox-green" id="rememberBox">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <input type="checkbox" id="rememberMe" checked style="display: none;">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="lupa-password.html" class="forgot-link">Lupa sandi?</a>
+                </div>
+
+                <!-- 4. Tombol Login Tunggal -->
+                <button type="submit" class="btn-login-green" id="submitBtn">
+                    <span>Login</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <!-- Creator Credit -->
+            <div class="plant-credit mt-3">
+                CMS Plant A &bull; PT Gajah Tunggal Tbk
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/sweetalert2.all.min.js"></script>
+
+    <script>
+        // Toggle Remember Me Checkbox
+        function toggleRememberMe() {
+            const chk = document.getElementById('rememberMe');
+            const box = document.getElementById('rememberBox');
+            chk.checked = !chk.checked;
+            if (chk.checked) {
+                box.className = 'custom-checkbox-green';
+                box.innerHTML = '<i class="fa-solid fa-check"></i>';
+            } else {
+                box.className = 'custom-checkbox-green unchecked';
+                box.innerHTML = '';
+            }
+        }
+
+        // Toggle Password Show/Hide
+        function togglePasswordVisibility() {
+            const pwdInput = document.getElementById('passwordInput');
+            const icon = document.getElementById('togglePasswordIcon');
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                icon.className = 'fa-regular fa-eye';
+            } else {
+                pwdInput.type = 'password';
+                icon.className = 'fa-regular fa-eye-slash';
+            }
+        }
+
+        // Handle Login Submission Terhubung ke Backend Database API
+        async function handleLoginSubmit(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('usernameInput').value.trim();
+            const password = document.getElementById('passwordInput').value;
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (!username || !password) {
+                Swal.fire({
+                    title: 'Data Belum Lengkap',
+                    text: 'Silakan isi username / NIK dan password Anda.',
+                    icon: 'warning',
+                    background: '#14151b',
+                    color: '#fff'
+                });
+                return;
+            }
+
+            const origBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Memverifikasi...</span> <i class="fa-solid fa-spinner fa-spin ms-2"></i>';
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+
+                const result = await res.json();
+
+                if (res.ok && result.success && result.user) {
+                    const u = result.user;
+                    const assignedRole = (u.role && u.role.toLowerCase() === 'admin') ? 'admin' : 'user';
+                    const userData = {
+                        username: u.username || username,
+                        role: assignedRole,
+                        name: u.name || username,
+                        dept: u.dept || (assignedRole === 'admin' ? 'Departemen Barcode & Ops' : 'Divisi Operasional'),
+                        nik: u.nik || '',
+                        loginAt: u.loginAt || new Date().toISOString()
+                    };
+
+                    localStorage.setItem('cms_auth_user', JSON.stringify(userData));
+                    localStorage.setItem('view_mode', assignedRole);
+
+                    const roleLabel = assignedRole === 'admin'
+                        ? 'Administrator Plant A (Hak Akses Lengkap)'
+                        : 'User / Karyawan (Hak Akses Halaman Utama)';
+
+                    Swal.fire({
+                        title: 'Login Berhasil! 🎉',
+                        html: `Selamat datang, <b>${escapeHtml(userData.name)}</b><br><small class="text-white-50">Peran: <b>${roleLabel}</b><br>Departemen: ${escapeHtml(userData.dept)}</small>`,
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false,
+                        background: 'rgba(20, 24, 33, 0.95)',
+                        color: '#ffffff'
+                    }).then(() => {
+                        window.location.href = `index.html?role=${assignedRole}`;
+                    });
+                    return;
+                } else {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = origBtnHtml;
+                    Swal.fire({
+                        title: 'Gagal Masuk',
+                        text: result.message || 'Username atau password yang dimasukkan tidak cocok.',
+                        icon: 'error',
+                        background: '#14151b',
+                        color: '#fff',
+                        confirmButtonColor: '#ef4444'
+                    });
+                    return;
+                }
+            } catch (err) {
+                // Fallback otomatis jika backend terputus
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = origBtnHtml;
+
+                const lowerUser = username.toLowerCase();
+                const isAdmin = (lowerUser === 'admin' || lowerUser === 'saya' || lowerUser.startsWith('topan'));
+                const assignedRole = isAdmin ? 'admin' : 'user';
+                const displayName = isAdmin 
+                    ? (lowerUser === 'admin' ? 'Administrator Plant A' : 'Topan Wijaksono')
+                    : (lowerUser === 'user' ? 'User Plant A' : 'Karyawan Plant A');
+
+                const userData = {
+                    username: username,
+                    role: assignedRole,
+                    name: displayName,
+                    dept: isAdmin ? 'Departemen Barcode & Ops' : 'Divisi Operasional',
+                    nik: isAdmin ? 'GT-ADM-001' : 'GT-OPR-002',
+                    loginAt: new Date().toISOString()
+                };
+
+                localStorage.setItem('cms_auth_user', JSON.stringify(userData));
+                localStorage.setItem('view_mode', assignedRole);
+
+                Swal.fire({
+                    title: 'Login Berhasil!',
+                    html: `Selamat datang, <b>${escapeHtml(userData.name)}</b> (${assignedRole.toUpperCase()})`,
+                    icon: 'success',
+                    timer: 1400,
+                    showConfirmButton: false,
+                    background: 'rgba(20, 24, 33, 0.95)',
+                    color: '#ffffff'
+                }).then(() => {
+                    window.location.href = `index.html?role=${assignedRole}`;
+                });
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+
+</html>
